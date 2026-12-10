@@ -18,27 +18,10 @@
   <meta name="twitter:image" content="https://akshaysantosh.github.io/assets/og-image.jpg" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="stylesheet" href="style.css?v=16" />
-  <script>
-    /* Paper grain: a 128px speckle tile (28% of pixels, alpha up to 25%, warm brown), drawn at 1.5x
-       and repeated. Same recipe as the apps' PaperBackground. Deterministic, no image file. */
-    (function () {
-      try {
-        var n = 128, c = document.createElement('canvas'); c.width = c.height = n;
-        var ctx = c.getContext('2d'), img = ctx.createImageData(n, n), s = 1234567;
-        var rnd = function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-        for (var i = 0; i < n * n; i++) {
-          var a = rnd() < 0.28 ? 1 + Math.floor(rnd() * 64) : 0;
-          img.data[i * 4] = 90; img.data[i * 4 + 1] = 70; img.data[i * 4 + 2] = 45; img.data[i * 4 + 3] = a;
-        }
-        ctx.putImageData(img, 0, 0);
-        document.documentElement.style.setProperty('--paper-grain', 'url(' + c.toDataURL() + ')');
-        /* Specks are 2 device pixels wide on dense (phone) screens, 1 on standard ones. */
-        var d = window.devicePixelRatio || 1;
-        document.documentElement.style.setProperty('--paper-size', (d >= 2 ? 256 / d : 128) + 'px');
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=18" />
 </head>
 <body>
   <main>
@@ -52,7 +35,7 @@
     <section class="projects">
       <h2>Stuff I've been working on...</h2>
       <div class="project-grid">
-        <a class="project-tile" href="https://github.com/akshaysantosh/PriceTrack" target="_blank" rel="noopener noreferrer" aria-label="PriceTrack — open on GitHub" style="--tile-accent:#b5541f">
+        <a class="project-tile" href="https://github.com/akshaysantosh/PriceTrack" target="_blank" rel="noopener noreferrer" aria-label="PriceTrack — open on GitHub" style="--tile-accent:#d98660;--tile-text:#9a4a22">
           <div class="tile-stage-3">
             <img class="tile-shot-secondary" src="assets/shots/pricetrack-1.jpg?v=3" alt="" loading="lazy" width="375" height="812" />
             <img class="tile-shot-primary" src="assets/shots/pricetrack-3.jpg?v=3" alt="PriceTrack's Favorites list next to an item's cheapest unit price and its price at each store" loading="lazy" width="375" height="812" />
@@ -68,7 +51,7 @@
           </div>
           <p>Scan grocery receipts and see which store — Aldi, Coles, Woolworths, Costco — is actually cheapest per item, by unit price.</p>
         </a>
-        <a class="project-tile" href="https://github.com/akshaysantosh/Stash" target="_blank" rel="noopener noreferrer" aria-label="Stash — open on GitHub" style="--tile-accent:#6b7a4a">
+        <a class="project-tile" href="https://github.com/akshaysantosh/Stash" target="_blank" rel="noopener noreferrer" aria-label="Stash — open on GitHub" style="--tile-accent:#8aa066;--tile-text:#4f6a2f">
           <div class="tile-stage-3">
             <img class="tile-shot-secondary" src="assets/shots/stash-detail.jpg?v=3" alt="" loading="lazy" width="375" height="812" />
             <img class="tile-shot-primary" src="assets/shots/stash-mix.jpg?v=3" alt="The Stash with an Up next section of pinned links above the rest of the list, next to a saved link's detail view with its tags" loading="lazy" width="375" height="812" />
@@ -87,7 +70,7 @@
           </div>
           <p>Save any link with its title and image pulled in automatically. Tag it, pin what's next, search it, or let it surprise you with something you saved.</p>
         </a>
-        <a class="project-tile" href="https://github.com/akshaysantosh/DinoDash" target="_blank" rel="noopener noreferrer" aria-label="DinoDash — open on GitHub" style="--tile-accent:#7a5a8a">
+        <a class="project-tile" href="https://github.com/akshaysantosh/DinoDash" target="_blank" rel="noopener noreferrer" aria-label="DinoDash — open on GitHub" style="--tile-accent:#9a86a8;--tile-text:#6e5a7e">
           <div class="tile-stage-3 tile-stage-wide">
             <img class="tile-shot-secondary tile-shot-wide tile-shot-dino-gameplay" src="assets/shots/dinodash-2.jpg?v=3" alt="" loading="lazy" width="912" height="418" />
             <img class="tile-shot-primary tile-shot-wide" src="assets/shots/dinodash-1.jpg?v=3" alt="DinoDash's opening screen with the character picker, next to mid-run gameplay in the volcanic world with the Stegosaurus, a lava-edged asteroid and a star" loading="lazy" width="912" height="418" />
