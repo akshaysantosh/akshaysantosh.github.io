@@ -195,8 +195,10 @@ a { color: inherit; text-decoration: none; }
   height: 250px;
 }
 
+/* Same stage height as the phone tiles so names and blurbs line up across the row;
+   the landscape DinoDash shots are centred vertically inside it. */
 .tile-stage-3.tile-stage-wide {
-  height: 150px;
+  height: 250px;
 }
 
 .tile-shot-secondary,
@@ -220,6 +222,8 @@ a { color: inherit; text-decoration: none; }
   object-position: center;
 }
 
+.tile-stage-wide .tile-shot-primary { top: 64px; }
+
 .tile-shot-dino-gameplay {
   object-position: 75% center;
 }
@@ -231,7 +235,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .tile-shot-secondary.tile-shot-wide {
-  top: 24px;
+  top: 88px;
 }
 
 .tile-shot-primary {
