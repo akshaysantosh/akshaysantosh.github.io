@@ -160,161 +160,93 @@ a { color: inherit; text-decoration: none; }
   margin: 0 0 40px;
 }
 
-.project-grid {
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .projects { max-width: 1120px; }
+  .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 28px; }
+}
+
+/* One card per app, all the same size: hue stage on top, name, blurb, link. */
+.app-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 64px;
-}
-
-@media (min-width: 1100px) {
-  .projects {
-    max-width: 1120px;
-  }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 32px;
-  }
-}
-
-.project-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 14px;
-}
-
-.tile-stage-3 {
-  position: relative;
-  width: 310px;
-  max-width: 100%;
-  height: 250px;
-}
-
-.tile-stage-3.tile-stage-wide {
-  height: 150px;
-}
-
-.tile-shot-secondary,
-.tile-shot-primary {
-  position: absolute;
-  top: 0;
-  width: 160px;
-  height: 219px;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 20px;
-  border: 1px solid var(--border-card);
-  display: block;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.tile-shot-wide {
-  width: 170px;
-  height: 97px;
-  object-position: center;
-}
-
-.tile-shot-dino-gameplay {
-  object-position: 75% center;
-}
-
-.tile-shot-secondary {
-  left: 0;
-  top: 16px;
-  transform: rotate(-3deg);
-}
-
-.tile-shot-secondary.tile-shot-wide {
-  top: 24px;
-}
-
-.tile-shot-primary {
-  left: 130px;
-  transform: rotate(3deg);
-  border-color: var(--tile-accent, var(--ink));
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
-  z-index: 2;
-}
-
-.project-tile:hover .tile-shot-secondary {
-  transform: rotate(-5deg) translateY(-2px);
-}
-
-.project-tile:hover .tile-shot-primary {
-  transform: rotate(5deg) translateY(-3px);
-}
-
-.tile-accent {
-  position: absolute;
-  bottom: 0;
-  right: -8px;
-  z-index: 3;
-  width: 120px;
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: 14px;
-  padding: 10px 12px;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
-  text-align: left;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--card-radius);
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.tile-accent-label {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+.app-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.app-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
-.tile-accent-value {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--accent-success);
-  margin-top: 3px;
-}
-
-.tile-accent-down {
-  font-size: 14px;
-}
-
-.tile-accent-medals {
-  letter-spacing: 2px;
-}
-
-.tile-accent-caption {
-  font-size: 10px;
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-.tile-accent-tags {
+.app-stage {
+  height: 300px;
+  background: var(--tile-accent);
+  border-bottom: 1.5px solid var(--ink);
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 5px;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.tile-accent-chip {
-  font-size: 9.5px;
+/* Phone screenshots hang from the top of the stage and are cropped at the bottom. */
+.app-stage-phone { align-items: flex-start; }
+.app-stage-phone img {
+  width: 190px;
+  height: auto;
+  margin-top: 0;
+  border: 1.5px solid var(--ink);
+  border-top-width: 0;
+  border-radius: 0 0 24px 24px;
+  display: block;
+}
+
+/* The landscape game screenshot sits centred in the same stage. */
+.app-stage-wide { align-items: center; }
+.app-stage-wide img {
+  width: 88%;
+  height: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  display: block;
+}
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.app-title { display: flex; align-items: center; gap: 10px; }
+
+.app-title h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); }
+
+.app-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.app-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--tile-text, var(--accent-text));
-  background: var(--chip-bg);
-  border-radius: 999px;
-  padding: 2px 7px;
 }
 
-.tile-info {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
+.app-card:hover .app-link { text-decoration: underline; }
 
 .tile-icon {
   width: 28px;
@@ -324,37 +256,9 @@ a { color: inherit; text-decoration: none; }
   display: block;
 }
 
-.project-tile h3 {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.tile-open {
-  font-size: 12px;
-  color: var(--text-muted);
-  transition: color 0.15s ease;
-}
-
-.project-tile:hover .tile-open {
-  color: var(--tile-text, var(--accent-text));
-}
-
-.project-tile p {
-  margin: 0;
-  max-width: 360px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
 /* Accessible focus states */
 .btn:focus-visible,
-.project-tile:focus-visible {
+.app-card:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
